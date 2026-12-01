@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulpo — Zero-Dependency Rust Security &amp; Cost-Guard Kernel for AI Agents</title>
+  <meta name="description" content="Ultra-lightweight (~532 KB), zero-dependency Rust runtime security and cost-guard kernel for n8n, Make, and MCP AI agents. Stop infinite loops, 429 cascades, PII leaks, and API credit burn.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PULPO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#interfaces">Interfaces</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Docs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2048-Hour%20Silent%20Audit%20Request">Start 48h Audit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Pure Safe Rust &middot; ~532 KB Binary &middot; Zero Dependencies</span>
+          <h1>Stop Runaway AI Agents Before They Burn Your API Budget.</h1>
+          <p class="hero-sub">
+            Pulpo is a deterministic, local-first runtime security and cost-guard kernel for
+            <strong>n8n</strong>, <strong>Make</strong>, and <strong>MCP</strong> automation agencies.
+            Halt infinite agent loops, absorb <code>429</code> rate-limit cascades, redact PII and secrets locally,
+            and eliminate silent API credit burn with a single <code>~532 KB</code> executable.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Request Free 48-Hour Silent Audit</a>
+            <a class="btn btn-secondary" href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Read Technical Docs</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>~532 KB</strong> native binary</div>
+            <div><strong>0</strong> external dependencies</div>
+            <div><strong>0 bytes</strong> prompts saved to disk</div>
+            <div><strong>&lt; 2 min</strong> Base URL drop-in</div>
+          </div>
+        </div>
+
+        <div class="terminal" aria-label="Pulpo CLI shadow report preview">
+          <div class="terminal-bar">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span>pulpo v1.0 &mdash; executive shadow report</span>
+          </div>
+          <pre><span class="t-dim">$</span> ./pulpo --simulate
+<span class="t-cyan">[PULPO]</span> listening on http://127.0.0.1:8069/v1
+<span class="t-cyan">[PULPO]</span> mode=simulate (0 live requests blocked)
+
+<span class="t-dim">$</span> ./pulpo --report
+<span class="t-green">=== 48-HOUR SHADOW BURN REPORT ===</span>
+Requests Observed     : 14,820
+Isolated Channels     : 12 client workflows
+Runaway Loops Caught  : <span class="t-red">47 events</span>
+429/5xx Failovers     : <span class="t-cyan">19 rerouted</span>
+DLP Secrets Redacted  : <span class="t-green">11 [REDACTED]</span>
+Est. API Credit Saved : <span class="t-green">$1,428.60 USD</span>
+
+<span class="t-dim">$</span> ./pulpo --verify-audit
+<span class="t-green">AUDIT_OK</span>: 14,820 SHA-256 entries verified</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-label">Core Capabilities</div>
+        <h2>Deterministic Protection Engineered for Production Agencies</h2>
+        <p class="section-intro">
+          Built in pure memory-safe Rust (<code>#![forbid(unsafe_code)]</code>) with zero Redis, Postgres, Docker, or Python overhead.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-tag">01 / LOOP CIRCUIT BREAKER</div>
+            <h3>Stop Infinite Agent Loops</h3>
+            <p>
+              Detects repetitive tool calls and stuck reasoning retries deterministically and halts runaway loops locally with <code>HTTP 429</code> before they drain client OpenAI or Anthropic balances.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">02 / AUTO-FAILOVER</div>
+            <h3>Absorb 429 &amp; 5xx Cascades</h3>
+            <p>
+              When an upstream provider throttles or degrades (<code>429</code>, <code>502</code>, <code>503</code>, <code>504</code>), Pulpo transparently fails over to your configured backup endpoint with zero workflow downtime.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">03 / TENANT ISOLATION</div>
+            <h3>Per-Workflow Channels</h3>
+            <p>
+              Pass <code>X-Shield-Channel</code> from n8n or Make to isolate each client workflow&apos;s latency baseline and loop detector so one noisy agent never disrupts healthy client pipelines.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">04 / ZERO-RETENTION DLP</div>
+            <h3>Local PII &amp; Secret Redaction</h3>
+            <p>
+              Masks API keys, bearer tokens, and sensitive credentials as <code>[REDACTED]</code> before logging. Prompt and response bodies are never written to disk or sent to third-party clouds.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">05 / COST RADAR</div>
+            <h3>48-Hour Silent Burn Test</h3>
+            <p>
+              Deploy <code>--simulate</code> in passive shadow mode to measure exact USD waste across <code>gpt-4o</code>, <code>claude-3.5-sonnet</code>, <code>o1</code>, and <code>opus</code> without blocking a single request.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">06 / COMPLIANCE LEDGER</div>
+            <h3>Tamper-Proof SHA-256 Audit</h3>
+            <p>
+              Every policy verdict and failover event is chained in an append-only FIPS 180-4 <code>SHA-256</code> audit log verifiable offline anytime via <code>pulpo --verify-audit</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interfaces">
+      <div class="container">
+        <div class="section-label">Integration Interfaces</div>
+        <h2>Drop-In Across Your Entire Automation Stack</h2>
+        <p class="section-intro">
+          Connect existing production workflows in under two minutes with zero SDK rewrites or code changes.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-tag">INTERFACE 01</div>
+            <h3>HTTP / REST Proxy (n8n &amp; Make)</h3>
+            <p>Point any OpenAI-compatible node or HTTP module to Pulpo&apos;s local endpoint and tag each workflow channel.</p>
+            <div class="code-block">Base URL:
+http://127.0.0.1:8069/v1
+
+Headers:
+X-Shield-Key: &lt;auth_secret&gt;
+X-Shield-Channel: client-a-leadgen</div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">INTERFACE 02</div>
+            <h3>MCP Shield (JSON-RPC stdio)</h3>
+            <p>Guard Model Context Protocol tool calls directly inside Claude Desktop, Cursor, Windsurf, or Antigravity.</p>
+            <div class="code-block">{
+  "mcpServers": {
+    "pulpo-shield": {
+      "command": "pulpo",
+      "args": ["--mcp-stdio"]
+    }
+  }
+}</div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">INTERFACE 03</div>
+            <h3>Standalone CLI Kernel</h3>
+            <p>Operate passive audits, active enforcement, USD reporting, and cryptographic audit verification from one binary.</p>
+            <div class="code-block">./pulpo --simulate
+./pulpo --report
+./pulpo --guard
+./pulpo --verify-audit</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-label">B2B Licensing &amp; Pricing</div>
+        <h2>Prove ROI Before You Spend a Dollar</h2>
+        <p class="section-intro">
+          Start with a risk-free 48-hour passive audit on your live workflows, then upgrade to a commercial agency or enterprise license.
+        </p>
+
+        <div class="grid-3">
+          <article class="card pricing-card">
+            <div class="card-tag">EVALUATION</div>
+            <h3>48-Hour Silent Audit</h3>
+            <div class="price">$0 <span>/ 48 hours</span></div>
+            <p>Passive shadow-mode evaluation for AI automation agencies.</p>
+            <ul class="feature-list">
+              <li><code>--simulate</code> passive proxy deployment</li>
+              <li>Zero blocking of live production traffic</li>
+              <li>Full USD loop-waste report (<code>--report</code>)</li>
+              <li>Per-workflow anomaly breakdown</li>
+              <li>15-minute findings review</li>
+            </ul>
+            <a class="btn btn-secondary" href="mailto:feamine709@gmail.com?subject=Pulpo%2048-Hour%20Silent%20Audit%20Request">Request Free Audit</a>
+          </article>
+
+          <article class="card pricing-card featured">
+            <div class="card-tag">MOST POPULAR FOR AGENCIES</div>
+            <h3>Agency License</h3>
+            <div class="price">$4,900 <span>/ year</span></div>
+            <p>Full commercial production protection across your client portfolio.</p>
+            <ul class="feature-list">
+              <li>Production binaries (<code>linux-x64</code> &amp; <code>windows-x64</code>)</li>
+              <li>Unlimited <code>X-Shield-Channel</code> workflow isolation</li>
+              <li>Active loop blocking &amp; multi-provider failover</li>
+              <li>Tamper-evident SHA-256 client audit reports</li>
+              <li>Guided deployment &amp; priority email support</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%20Agency%20License%20Inquiry">License for Your Agency</a>
+          </article>
+
+          <article class="card pricing-card">
+            <div class="card-tag">HIGH-VOLUME &amp; WHITE-LABEL</div>
+            <h3>Custom Enterprise</h3>
+            <div class="price">$12,500+ <span>/ year</span></div>
+            <p>Dedicated infrastructure licensing for large agencies and regulated teams.</p>
+            <ul class="feature-list">
+              <li>Multi-server &amp; white-label agency deployment</li>
+              <li>Custom policy rules &amp; compliance onboarding</li>
+              <li>Dedicated security review &amp; architecture support</li>
+              <li>Contractual SLA &amp; priority patch releases</li>
+              <li>Direct engineering channel</li>
+            </ul>
+            <a class="btn btn-secondary" href="mailto:feamine709@gmail.com?subject=Pulpo%20Enterprise%20License%20Inquiry">Contact Enterprise Sales</a>
+          </article>
+        </div>
+
+        <div class="paddle-note">
+          <strong>Merchant of Record:</strong> Commercial Pulpo software licenses are processed securely via <strong>Paddle.com</strong>, which acts as our Merchant of Record for billing, invoicing, payment processing, and global VAT/sales tax compliance. See our <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a>, and <a href="refund.html">Refund Policy</a>.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-label">Direct Contact</div>
+        <h2>Ready to Lock Down Your AI Workflows?</h2>
+        <p class="section-intro">
+          Email us with your current stack (n8n, Make, or MCP) and approximate monthly LLM volume to schedule your 48-hour silent audit or commercial license onboarding.
+        </p>
+        <p>
+          <strong>Direct Email:</strong> <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a> &nbsp;|&nbsp;
+          <strong>GitHub Showcase:</strong> <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">github.com/feamine709-byte/pulpo</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pulpo (Amine). All rights reserved. Contact: <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
