@@ -6,6 +6,8 @@
 
 - **Official Website:** https://feamine709-byte.github.io/
 - **Comparison Guide (Pulpo vs LiteLLM, agentgateway, Bifrost):** https://feamine709-byte.github.io/pulpo-vs-litellm.html
+- **Technical Guide (n8n Mutating Loop Guardrail):** https://feamine709-byte.github.io/n8n-loop-guardrail.html
+- **Technical Guide (GDPR/PDPA Zero-Prompt-Storage LLM Proxy):** https://feamine709-byte.github.io/zdr-llm-proxy-gdpr.html
 - **Public Documentation & Integration Showcase:** https://github.com/feamine709-byte/pulpo
 - **Contact:** feamine709@gmail.com
 

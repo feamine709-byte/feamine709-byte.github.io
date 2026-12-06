@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why n8n Wait Nodes Fail on Mutating AI Agent Loops (and How to Kill Them in &lt;4ms) - Pulpo</title>
+  <meta name="description" content="Technical guide for self-hosted n8n engineers: why static Wait nodes fail to stop mutating AI agent retry loops, how to isolate multi-client workflows with X-Shield-Channel and X-Session-Id, and how Pulpo kills runaway loops in under 4ms.">
+  <link rel="canonical" href="https://feamine709-byte.github.io/n8n-loop-guardrail.html">
+  <meta property="og:title" content="Why n8n Wait Nodes Fail on Mutating AI Agent Loops (and How to Kill Them in &lt;4ms)">
+  <meta property="og:description" content="Stop mutating AI agent retry loops and 429 rate-limit cascades in self-hosted n8n workflows using a zero-dependency Rust runtime guardrail.">
+  <meta property="og:url" content="https://feamine709-byte.github.io/n8n-loop-guardrail.html">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Why n8n Wait Nodes Fail on Mutating AI Agent Loops (and How to Kill Them in <4ms)",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "url": "https://feamine709-byte.github.io/n8n-loop-guardrail.html",
+    "author": {
+      "@type": "Person",
+      "name": "Amine",
+      "email": "feamine709@gmail.com"
+    },
+    "about": "Self-hosted n8n AI agent loop protection, X-Shield-Channel isolation, and zero-dependency Rust LLM proxy guardrails"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PULPO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="pulpo-vs-litellm.html">vs LiteLLM</a>
+        <a href="zdr-llm-proxy-gdpr.html">GDPR / ZDR Guide</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start $300 Pilot</a>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <span class="badge">Technical Guide &middot; n8n &amp; AI Agents</span>
+    <h1>Why n8n Wait Nodes Fail on Mutating AI Agent Loops (and How to Kill Them in &lt;4ms)</h1>
+    <div class="legal-meta">Published: December 6, 2026 &middot; Reading Time: 4 min &middot; Stack: n8n, OpenAI/Anthropic, Rust</div>
+
+    <p>
+      If you run self-hosted <strong>n8n</strong> AI Agent workflows in production, you have probably tried adding a
+      <code>Wait</code> node or reducing <code>Max Iterations</code> to stop runaway API bills. Those work for simple
+      static retries, but they break down completely when an LLM enters a <strong>mutating retry loop</strong>.
+    </p>
+
+    <h2>1. What Is a Mutating Retry Loop?</h2>
+    <p>
+      When an upstream tool or API returns an ambiguous error (for example, a silent <code>401</code> or a malformed JSON
+      payload), a reasoning model rarely sends the exact same prompt twice. Instead, it mutates a single parameter,
+      rephrases the system thought, or appends a timestamp and tries again.
+    </p>
+    <ul>
+      <li><strong>Wait nodes only slow the burn:</strong> Adding a 5-second Wait node still lets a stuck workflow fire hundreds of <code>gpt-4o</code> or <code>claude-3.5-sonnet</code> calls overnight.</li>
+      <li><strong>Exact-string deduplication misses mutations:</strong> Because every retry has slightly different wording or timestamps, naive hash-based caches treat every call as brand new.</li>
+      <li><strong>Shared rate limits break other clients:</strong> If Client A's WhatsApp bot enters a loop, a global n8n rate limiter throttles Client B's healthy workflows at the same time.</li>
+    </ul>
+
+    <h2>2. The Architecture Fix: Local Guardrail Proxy + Per-Channel Isolation</h2>
+    <p>
+      Instead of fighting loops inside brittle n8n canvas branches, place a lightweight local proxy in front of your LLM
+      endpoint (<code>http://127.0.0.1:8069/v1/chat/completions</code>) and pass two dynamic headers on every request:
+    </p>
+
+    <div class="code-block">POST http://127.0.0.1:8069/v1/chat/completions
+Content-Type: application/json
+X-Shield-Key: &lt;your_PULPO_AUTH_KEY&gt;
+X-Shield-Channel: whatsapp-client-acme
+X-Session-Id: client-acme:+15550199</div>
+
+    <ul>
+      <li><strong><code>X-Shield-Channel</code>:</strong> Isolates each client workflow's loop detector and latency baseline so one broken workflow never affects other clients.</li>
+      <li><strong><code>X-Session-Id</code>:</strong> Scopes repetition detection to a specific user session so short human replies like <code>"yes"</code> or <code>"ok"</code> from different customers are never false-blocked.</li>
+      <li><strong>Error-Output Branch in n8n:</strong> Set <code>onError: continueErrorOutput</code> on your HTTP Request node so a local <code>HTTP 429</code> loop-kill routes straight to a safe human handoff instead of crashing or retrying.</li>
+    </ul>
+
+    <h2>3. Start Free with Open-Source Cicada Templates</h2>
+    <p>
+      We published two ready-to-import n8n workflow JSON templates and a 10-line Docker Compose sidecar under the MIT
+      license in our open-source core repository:
+    </p>
+    <ul>
+      <li><a href="https://github.com/feamine709-byte/cicada/tree/main/examples/n8n-templates" target="_blank" rel="noopener">01-cicada-n8n-loop-429-shield.json</a> - Local proxy + clean <code>429</code> error-output handler.</li>
+      <li><a href="https://github.com/feamine709-byte/cicada/tree/main/examples/n8n-templates" target="_blank" rel="noopener">02-cicada-multiclient-whatsapp-isolation.json</a> - Dynamic <code>X-Shield-Channel</code> and <code>X-Session-Id</code> multi-client isolation.</li>
+    </ul>
+
+    <h2>4. Production Agency Upgrade: Pulpo (&lt;4ms Hit-3 Kill + Auto-Failover)</h2>
+    <p>
+      When you manage paying agency clients, stopping loops is only half the battle. You also need automatic failover when
+      OpenAI or Anthropic slows down or returns <code>429/502/503/504</code> cascades, plus provable client audit logs.
+    </p>
+    <p>
+      <strong>Pulpo</strong> runs as a single <code>~677 KB</code> Linux (<code>~520 KB</code> Windows) pure-Rust binary
+      (<code>0</code> external crates, <code>#![forbid(unsafe_code)]</code>, <code>0.89-1.14 MB</code> RAM):
+    </p>
+    <ul>
+      <li>Kills mutating loops deterministically on hit 3 in <strong>&lt;4ms</strong>.</li>
+      <li>Detects gradual upstream degradation via <strong>Boiling-Frog EMA latency drift</strong> and fails over automatically.</li>
+      <li>Enforces <strong>Zero-Prompt Disk Storage</strong> and logs every verdict to an offline-verifiable <code>SHA-256</code> chain (<code>--verify-audit</code>).</li>
+    </ul>
+
+    <div class="paddle-note">
+      <strong>Evaluate Pulpo on Production Workflows:</strong> Start with a <strong>$300 30-day pilot</strong> (100% credited toward the $2,400/year production license, backed by a 14-day refund guarantee).
+      <a href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Request Pilot</a> &middot;
+      <a href="pulpo-vs-litellm.html">Compare Pulpo vs LiteLLM</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pulpo (Amine). All rights reserved. Contact: <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pulpo-vs-litellm.html">Pulpo vs LiteLLM</a>
+        <a href="zdr-llm-proxy-gdpr.html">GDPR / ZDR Guide</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

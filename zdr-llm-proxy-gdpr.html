@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Prompt-Storage LLM Proxy for GDPR &amp; PDPA n8n Workflows in 677 KB of Rust - Pulpo</title>
+  <meta name="description" content="How AI automation agencies achieve strict Zero-Data-Retention (ZDR) for GDPR and PDPA compliance on self-hosted n8n workflows using a ~677 KB zero-dependency Rust proxy with SHA-256 audit verification.">
+  <link rel="canonical" href="https://feamine709-byte.github.io/zdr-llm-proxy-gdpr.html">
+  <meta property="og:title" content="Zero-Prompt-Storage LLM Proxy for GDPR &amp; PDPA n8n Workflows in 677 KB of Rust">
+  <meta property="og:description" content="Eliminate Postgres prompt logging and cloud telemetry risk. Enforce Zero-Prompt Disk Storage and offline SHA-256 auditability in ~1 MB RAM.">
+  <meta property="og:url" content="https://feamine709-byte.github.io/zdr-llm-proxy-gdpr.html">
+  <meta property="og:type" content="article">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Zero-Prompt-Storage LLM Proxy for GDPR & PDPA n8n Workflows in 677 KB of Rust",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "url": "https://feamine709-byte.github.io/zdr-llm-proxy-gdpr.html",
+    "author": {
+      "@type": "Person",
+      "name": "Amine",
+      "email": "feamine709@gmail.com"
+    },
+    "about": "Zero-Prompt Disk Storage LLM proxy for GDPR and PDPA compliance in self-hosted n8n workflows"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PULPO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="pulpo-vs-litellm.html">vs LiteLLM</a>
+        <a href="n8n-loop-guardrail.html">n8n Loop Guide</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start $300 Pilot</a>
+    </div>
+  </header>
+
+  <main class="legal-wrap">
+    <span class="badge">Compliance &amp; Architecture &middot; GDPR / PDPA ZDR</span>
+    <h1>Zero-Prompt-Storage LLM Proxy for GDPR &amp; PDPA n8n Workflows in 677 KB of Rust</h1>
+    <div class="legal-meta">Published: December 6, 2026 &middot; Reading Time: 4 min &middot; Stack: Rust, n8n, SHA-256 Audit</div>
+
+    <p>
+      When AI automation agencies pitch European (GDPR), Singaporean/GCC (PDPA), or healthcare/legal clients, the first
+      security objection is almost always the same: <em>"Where do our customer prompts and documents get stored when your
+      automation gateway inspects them?"</em>
+    </p>
+
+    <h2>1. The Hidden Compliance Risk in Traditional LLM Gateways</h2>
+    <p>
+      Most Python and cloud LLM proxies are built around observability dashboards backed by Postgres, ClickHouse, or
+      external SaaS telemetry. Even when self-hosted, storing full request/response bodies inside a database introduces:
+    </p>
+    <ul>
+      <li><strong>Unintended PII persistence:</strong> Names, emails, invoices, and API tokens sit in database tables and backups long after a workflow finishes.</li>
+      <li><strong>Supply-chain audit burden:</strong> Explaining 100+ PyPI or npm packages plus Redis and Postgres containers to a client's security reviewer slows deals by weeks.</li>
+      <li><strong>Mutable logs:</strong> Standard flat log files cannot prove to a client auditor that a security incident or block record was not altered after the fact.</li>
+    </ul>
+
+    <h2>2. Zero-Prompt Disk Storage by Design</h2>
+    <p>
+      <strong>Pulpo</strong> takes the opposite architectural approach: keep the proxy strictly in memory, write
+      <strong>zero prompt or response bodies to disk</strong>, and compile the entire runtime as a single
+      <code>~677 KB</code> Linux binary (<code>~520 KB</code> Windows) with <code>0</code> external crates and
+      <code>#![forbid(unsafe_code)]</code>.
+    </p>
+    <ul>
+      <li><strong>0 Bytes of Prompt Persistence:</strong> Inspection, mutating-loop detection, and latency drift scoring happen strictly in volatile RAM (<code>0.89-1.14 MB</code> footprint).</li>
+      <li><strong>Automatic DLP Redaction:</strong> Known secret prefixes (<code>sk-</code>, <code>ghp_</code>, <code>AKIA</code>, bearer tokens) are replaced with <code>[REDACTED]</code> before any metadata entry is emitted.</li>
+      <li><strong>Cryptographic Proof Without Payload Leaks:</strong> Every decision (allow, <code>429</code> loop kill, or upstream failover) is written as metadata-only into an append-only FIPS 180-4 <code>SHA-256</code> hash chain.</li>
+    </ul>
+
+    <h2>3. Offline Audit Verification for Client Reviews</h2>
+    <p>
+      During a client compliance check, your agency can prove log integrity offline in one command without exposing a
+      single customer prompt:
+    </p>
+
+    <div class="code-block">$ ./pulpo --verify-audit
+AUDIT_OK: .pulpo/audit.log verified (14,820 entries, head_hash=920aa2d306ab0d6e...)</div>
+
+    <p>
+      If even a single byte in any historical audit line is modified, <code>--verify-audit</code> exits non-zero
+      immediately and flags the exact broken link in the chain.
+    </p>
+
+    <h2>4. Inspect the Open-Source Core First</h2>
+    <p>
+      Before committing to a commercial deployment, security teams can audit our zero-dependency Rust engineering model
+      directly in <a href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">Cicada (MIT Open Source)</a>,
+      or review our honest side-by-side matrix in <a href="pulpo-vs-litellm.html">Pulpo vs LiteLLM, agentgateway &amp; Bifrost</a>.
+    </p>
+
+    <div class="paddle-note">
+      <strong>Commercial Licensing:</strong> Deploy Pulpo across your agency's self-hosted n8n or Make infrastructure starting with a <strong>$300 30-day pilot</strong> (credited 100% toward the $2,400/year license, with a 14-day refund guarantee).
+      <a href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Request Pilot</a> &middot;
+      <a href="n8n-loop-guardrail.html">Read n8n Loop Guide</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pulpo (Amine). All rights reserved. Contact: <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pulpo-vs-litellm.html">Pulpo vs LiteLLM</a>
+        <a href="n8n-loop-guardrail.html">n8n Loop Guide</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
