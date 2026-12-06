@@ -272,10 +272,52 @@ h2 {
 }
 
 /* Grids & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+.media-frame {
+  margin-top: 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-bright);
+  background: #05070c;
+}
+
+.media-frame video,
+.media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-grid {
+  margin-top: 24px;
+}
+
+.shot-card {
+  padding: 18px;
+}
+
+.shot-card h3 {
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.shot-card p {
+  font-size: 0.85rem;
+}
+
+.shot-card .media-frame {
+  margin-top: 12px;
 }
 
 .card {
@@ -442,6 +484,7 @@ footer {
 
 @media (max-width: 900px) {
   .hero-grid,
+  .grid-2,
   .grid-3 {
     grid-template-columns: 1fr;
   }

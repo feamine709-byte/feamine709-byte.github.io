@@ -23,9 +23,9 @@
 - **Drop-In Interfaces:** OpenAI-compatible HTTP/REST proxy (`http://127.0.0.1:8069/v1` for n8n & Make), MCP JSON-RPC `stdio` (`--mcp-stdio`), and standalone CLI
 
 ### Commercial Licensing & Pricing
-- **30-Day Pilot:** $300 (100% credited toward annual license), backed by a 14-day refund guarantee
+- **30-Day Production Pilot:** $300 (includes safe passive Shadow / Simulate Mode `--simulate` with zero live blocking + active `--guard` protection; 100% credited toward the $2,400/year annual license; backed by a 14-day refund guarantee)
 - **Annual Production License:** $2,400/year
-- **Free 48-Hour Silent Audit:** Available via `--simulate` before commercial activation
+- **Free Open-Source Alternative:** Anyone looking for an immediate free MIT open-source tool can use Cicada on GitHub (https://github.com/feamine709-byte/cicada)
 - **Legal Policies:** [Terms](https://feamine709-byte.github.io/terms.html) | [Privacy](https://feamine709-byte.github.io/privacy.html) | [Refund](https://feamine709-byte.github.io/refund.html)
 
 ## Cicada (Free MIT Open-Source Core)

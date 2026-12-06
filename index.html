@@ -54,13 +54,14 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#capabilities">Capabilities</a>
+        <a href="#demos">Live Demos</a>
         <a href="#interfaces">Interfaces</a>
         <a href="pulpo-vs-litellm.html">vs LiteLLM</a>
         <a href="#pricing">Pricing</a>
         <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Docs</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2048-Hour%20Silent%20Audit%20Request">Start 48h Audit</a>
+      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start $300 Pilot</a>
     </div>
   </header>
 
@@ -77,8 +78,8 @@
             and eliminate silent API credit burn with a single <code>~532 KB</code> executable.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#pricing">Request Free 48-Hour Silent Audit</a>
-            <a class="btn btn-secondary" href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Read Technical Docs</a>
+            <a class="btn btn-primary" href="#pricing">Start $300 Production Pilot</a>
+            <a class="btn btn-secondary" href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">Try Free Cicada (Open Source)</a>
           </div>
           <div class="hero-stats">
             <div><strong>~532 KB</strong> native binary</div>
@@ -91,14 +92,14 @@
         <div class="terminal" aria-label="Pulpo CLI shadow report preview">
           <div class="terminal-bar">
             <div class="terminal-dots"><span></span><span></span><span></span></div>
-            <span>pulpo v1.0 &mdash; executive shadow report</span>
+            <span>pulpo v1.0 &mdash; shadow burn report</span>
           </div>
           <pre><span class="t-dim">$</span> ./pulpo --simulate
 <span class="t-cyan">[PULPO]</span> listening on http://127.0.0.1:8069/v1
 <span class="t-cyan">[PULPO]</span> mode=simulate (0 live requests blocked)
 
 <span class="t-dim">$</span> ./pulpo --report
-<span class="t-green">=== 48-HOUR SHADOW BURN REPORT ===</span>
+<span class="t-green">=== SHADOW BURN REPORT ===</span>
 Requests Observed     : 14,820
 Isolated Channels     : 12 client workflows
 Runaway Loops Caught  : <span class="t-red">47 events</span>
@@ -154,10 +155,10 @@ Est. API Credit Saved : <span class="t-green">$1,428.60 USD</span>
           </article>
 
           <article class="card">
-            <div class="card-tag">05 / COST RADAR</div>
-            <h3>48-Hour Silent Burn Test</h3>
+            <div class="card-tag">05 / SHADOW MODE COST RADAR</div>
+            <h3>Safe Shadow Mode (<code>--simulate</code>)</h3>
             <p>
-              Deploy <code>--simulate</code> in passive shadow mode to measure exact USD waste across <code>gpt-4o</code>, <code>claude-3.5-sonnet</code>, <code>o1</code>, and <code>opus</code> without blocking a single request.
+              Test Pulpo safely on live production traffic inside your <strong>$300 30-Day Production Pilot</strong>. Run <code>--simulate</code> to measure exact USD waste across <code>gpt-4o</code>, <code>claude-3.5-sonnet</code>, <code>o1</code>, and <code>opus</code> without blocking a single request before enabling active <code>--guard</code> mode.
             </p>
           </article>
 
@@ -167,6 +168,73 @@ Est. API Credit Saved : <span class="t-green">$1,428.60 USD</span>
             <p>
               Every policy verdict and failover event is chained in an append-only FIPS 180-4 <code>SHA-256</code> audit log verifiable offline anytime via <code>pulpo --verify-audit</code>.
             </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-label">Live Terminal Recordings</div>
+        <h2>Real Binary Execution &amp; Verified Captures</h2>
+        <p class="section-intro">
+          Unedited recordings captured directly from live <code>pulpo</code> and open-source <code>cicada</code> executions &mdash; showing hit-3 mutating loop kills, automatic <code>503</code> failover, Shadow Burn reporting, DLP secret scrubbing, and offline <code>SHA-256</code> verification.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-tag">PULPO v1.0 &middot; LIVE DEMO</div>
+            <h3>n8n Mutating Loop Kill, Auto-Failover &amp; Shadow Report</h3>
+            <p>
+              Live run of <code>pulpo --guard</code> intercepting a runaway mutating loop on Hit 3 (<code>HTTP 429</code>), failing over automatically on upstream <code>503</code>, printing <code>--report</code>, and verifying the <code>SHA-256</code> chain.
+            </p>
+            <div class="media-frame">
+              <video controls muted loop playsinline preload="metadata" poster="assets/04-pulpo-hit3-loop-kill-and-failover.png">
+                <source src="assets/02-pulpo-live-n8n-loop-failover-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">CICADA (MIT OPEN SOURCE) &middot; LIVE DEMO</div>
+            <h3>Local Execution Firewall, DLP Redaction &amp; Flight Recorder</h3>
+            <p>
+              Live run of free open-source <code>cicada</code> redacting leaked API keys (<code>[REDACTED]</code>), blocking <code>rm -rf /</code> at Layer 1, tripping the 3-strike circuit breaker, and rendering <code>--monitor</code> telemetry.
+            </p>
+            <div class="media-frame">
+              <video controls muted loop playsinline preload="metadata" poster="assets/01-cicada-flight-recorder-dashboard.png">
+                <source src="assets/01-cicada-live-security-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3 shot-grid">
+          <article class="card shot-card">
+            <div class="card-tag">VERIFIED CAPTURE 01</div>
+            <h3>Hit-3 Loop Kill &amp; 503 Failover</h3>
+            <p>Deterministic local <code>HTTP 429</code> block + zero-downtime backup failover.</p>
+            <a class="media-frame" href="assets/04-pulpo-hit3-loop-kill-and-failover.png" target="_blank" rel="noopener">
+              <img src="assets/04-pulpo-hit3-loop-kill-and-failover.png" alt="Pulpo Hit-3 mutating loop kill and 503 auto-failover live capture" loading="lazy">
+            </a>
+          </article>
+
+          <article class="card shot-card">
+            <div class="card-tag">VERIFIED CAPTURE 02</div>
+            <h3>Shadow Savings Report (<code>--report</code>)</h3>
+            <p>Live <code>--simulate</code> USD savings summary and <code>AUDIT_OK</code> verification.</p>
+            <a class="media-frame" href="assets/05-pulpo-shadow-savings-report.png" target="_blank" rel="noopener">
+              <img src="assets/05-pulpo-shadow-savings-report.png" alt="Pulpo Shadow Savings Report and SHA-256 audit verification capture" loading="lazy">
+            </a>
+          </article>
+
+          <article class="card shot-card">
+            <div class="card-tag">VERIFIED CAPTURE 03</div>
+            <h3>Cicada Flight Recorder (<code>--monitor</code>)</h3>
+            <p>Free MIT open-source local firewall telemetry and <code>SHA-256</code> chain status.</p>
+            <a class="media-frame" href="assets/01-cicada-flight-recorder-dashboard.png" target="_blank" rel="noopener">
+              <img src="assets/01-cicada-flight-recorder-dashboard.png" alt="Cicada open-source Flight Recorder dashboard live capture" loading="lazy">
+            </a>
           </article>
         </div>
       </div>
@@ -222,56 +290,56 @@ X-Shield-Channel: client-a-leadgen</div>
 
     <section id="pricing">
       <div class="container">
-        <div class="section-label">B2B Licensing &amp; Pricing</div>
-        <h2>Prove ROI Before You Spend a Dollar</h2>
+        <div class="section-label">Licensing &amp; Open-Source Path</div>
+        <h2>Two Clear Ways to Start &mdash; Free Open Source or Production Pilot</h2>
         <p class="section-intro">
-          Start with a risk-free 48-hour passive audit on your live workflows, then upgrade to a commercial agency or enterprise license.
+          Want a free, open-source guardrail immediately? Deploy <strong>Cicada (MIT)</strong> on GitHub today. Ready to test <strong>Pulpo</strong> safely on live client workflows without impacting production? Run passive <strong>Shadow / Simulate Mode (<code>--simulate</code>)</strong> inside our <strong>$300 30-Day Production Pilot</strong> (100% credited toward the <strong>$2,400/yr</strong> annual license).
         </p>
 
         <div class="grid-3">
           <article class="card pricing-card">
-            <div class="card-tag">EVALUATION</div>
-            <h3>48-Hour Silent Audit</h3>
-            <div class="price">$0 <span>/ 48 hours</span></div>
-            <p>Passive shadow-mode evaluation for AI automation agencies.</p>
+            <div class="card-tag">FREE &amp; OPEN SOURCE (MIT)</div>
+            <h3>Cicada Core</h3>
+            <div class="price">$0 <span>/ MIT forever</span></div>
+            <p>Start immediately with our free open-source Rust execution firewall and MCP proxy on GitHub.</p>
             <ul class="feature-list">
-              <li><code>--simulate</code> passive proxy deployment</li>
-              <li>Zero blocking of live production traffic</li>
-              <li>Full USD loop-waste report (<code>--report</code>)</li>
-              <li>Per-workflow anomaly breakdown</li>
-              <li>15-minute findings review</li>
+              <li><code>0</code> external crates, pure safe Rust (<code>#![forbid(unsafe_code)]</code>)</li>
+              <li>Universal MCP firewall proxy (<code>--mcp-proxy --prune-tools</code>)</li>
+              <li>3-strike loop breaker &amp; local <code>[REDACTED]</code> DLP scrubbing</li>
+              <li>Live <code>--monitor</code> Flight Recorder &amp; <code>SHA-256</code> audit chain</li>
+              <li>Includes free importable n8n workflow JSON templates</li>
             </ul>
-            <a class="btn btn-secondary" href="mailto:feamine709@gmail.com?subject=Pulpo%2048-Hour%20Silent%20Audit%20Request">Request Free Audit</a>
+            <a class="btn btn-secondary" href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">Try Cicada Free on GitHub</a>
           </article>
 
           <article class="card pricing-card featured">
-            <div class="card-tag">MOST POPULAR FOR AGENCIES</div>
-            <h3>Agency License</h3>
-            <div class="price">$4,900 <span>/ year</span></div>
-            <p>Full commercial production protection across your client portfolio.</p>
+            <div class="card-tag">SAFE SHADOW TESTING + PILOT</div>
+            <h3>30-Day Production Pilot</h3>
+            <div class="price">$300 <span>/ 30 days (credited to $2,400/yr)</span></div>
+            <p>Test Pulpo safely in passive <strong>Shadow Mode (<code>--simulate</code>)</strong> with zero live blocking, then activate <code>--guard</code> protection.</p>
             <ul class="feature-list">
-              <li>Production binaries (<code>linux-x64</code> &amp; <code>windows-x64</code>)</li>
-              <li>Unlimited <code>X-Shield-Channel</code> workflow isolation</li>
-              <li>Active loop blocking &amp; multi-provider failover</li>
-              <li>Tamper-evident SHA-256 client audit reports</li>
-              <li>Guided deployment &amp; priority email support</li>
+              <li>Safe Shadow / Simulate Mode (<code>--simulate</code>): 0 live requests blocked</li>
+              <li>Executive Shadow Burn Report (<code>--report</code>) with exact USD savings</li>
+              <li>Full active <code>--guard</code> hit-3 loop kill (&lt;4ms) &amp; <code>429/5xx</code> failover</li>
+              <li><strong>100% of $300 credited</strong> toward the $2,400/yr annual license</li>
+              <li>Backed by our 14-day refund guarantee</li>
             </ul>
-            <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%20Agency%20License%20Inquiry">License for Your Agency</a>
+            <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start $300 Production Pilot</a>
           </article>
 
           <article class="card pricing-card">
-            <div class="card-tag">HIGH-VOLUME &amp; WHITE-LABEL</div>
-            <h3>Custom Enterprise</h3>
-            <div class="price">$12,500+ <span>/ year</span></div>
-            <p>Dedicated infrastructure licensing for large agencies and regulated teams.</p>
+            <div class="card-tag">PRODUCTION AGENCY &amp; ENTERPRISE</div>
+            <h3>Annual Agency License</h3>
+            <div class="price">$2,400 <span>/ year</span></div>
+            <p>Full commercial production license across your client portfolio. Custom multi-server Enterprise agreements available.</p>
             <ul class="feature-list">
-              <li>Multi-server &amp; white-label agency deployment</li>
-              <li>Custom policy rules &amp; compliance onboarding</li>
-              <li>Dedicated security review &amp; architecture support</li>
-              <li>Contractual SLA &amp; priority patch releases</li>
-              <li>Direct engineering channel</li>
+              <li>Production binaries (<code>linux-x64</code> &amp; <code>windows-x64</code>)</li>
+              <li>Unlimited <code>X-Shield-Channel</code> client workflow isolation</li>
+              <li>Boiling-Frog EMA latency drift &amp; multi-provider auto-failover</li>
+              <li>Zero-Prompt Disk Storage (GDPR/PDPA) + <code>SHA-256</code> <code>--verify-audit</code></li>
+              <li>Guided deployment &amp; priority email support (Enterprise SLA optional)</li>
             </ul>
-            <a class="btn btn-secondary" href="mailto:feamine709@gmail.com?subject=Pulpo%20Enterprise%20License%20Inquiry">Contact Enterprise Sales</a>
+            <a class="btn btn-secondary" href="mailto:feamine709@gmail.com?subject=Pulpo%20Annual%20Agency%20License%20Inquiry">License for Your Agency</a>
           </article>
         </div>
 
@@ -286,11 +354,12 @@ X-Shield-Channel: client-a-leadgen</div>
         <div class="section-label">Direct Contact</div>
         <h2>Ready to Lock Down Your AI Workflows?</h2>
         <p class="section-intro">
-          Email us with your current stack (n8n, Make, or MCP) and approximate monthly LLM volume to schedule your 48-hour silent audit or commercial license onboarding.
+          Email us with your current stack (n8n, Make, or MCP) and approximate monthly LLM volume to start your <strong>$300 30-Day Production Pilot</strong> (with safe <code>--simulate</code> Shadow Mode) or <strong>$2,400/yr Annual Agency License</strong> &mdash; or try our free open-source tool <a href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">Cicada on GitHub</a> right now.
         </p>
         <p>
           <strong>Direct Email:</strong> <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a> &nbsp;|&nbsp;
-          <strong>GitHub Showcase:</strong> <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">github.com/feamine709-byte/pulpo</a>
+          <strong>Pulpo Docs:</strong> <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">github.com/feamine709-byte/pulpo</a> &nbsp;|&nbsp;
+          <strong>Free Open Source:</strong> <a href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">github.com/feamine709-byte/cicada</a>
         </p>
       </div>
     </section>
