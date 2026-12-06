@@ -3,8 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pulpo — Zero-Dependency Rust Security &amp; Cost-Guard Kernel for AI Agents</title>
-  <meta name="description" content="Ultra-lightweight (~532 KB), zero-dependency Rust runtime security and cost-guard kernel for n8n, Make, and MCP AI agents. Stop infinite loops, 429 cascades, PII leaks, and API credit burn.">
+  <title>Pulpo — Zero-Dependency Rust LLM/MCP Guardrail &amp; ZDR Failover Proxy</title>
+  <meta name="description" content="Commercial zero-dependency Rust LLM and MCP guardrail proxy (~677 KB Linux / ~520 KB Windows, 0.89-1.14 MB RAM, 0 external crates). Hit-3 loop kill in <4ms, Boiling-Frog EMA failover, Zero-Prompt Disk Storage, and SHA-256 audit chain for n8n, Make, and MCP.">
+  <link rel="canonical" href="https://feamine709-byte.github.io/">
+  <meta property="og:title" content="Pulpo — Zero-Dependency Rust LLM/MCP Guardrail &amp; ZDR Failover Proxy">
+  <meta property="og:description" content="Lightweight (~677 KB Linux / ~520 KB Windows) pure-Rust alternative to LiteLLM for n8n, Make, and MCP. 0 external crates, 0.89-1.14 MB RAM, <4ms loop kill, Zero-Prompt Disk Storage, and SHA-256 audit logs.">
+  <meta property="og:url" content="https://feamine709-byte.github.io/">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pulpo",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, Windows",
+    "softwareVersion": "1.0.0",
+    "url": "https://feamine709-byte.github.io/",
+    "description": "Zero-dependency, memory-safe Rust LLM/MCP runtime guardrail and Zero-Data-Retention failover proxy (~677 KB Linux / ~520 KB Windows, 0.89-1.14 MB RAM, 0 external crates, #![forbid(unsafe_code)]) with <4ms hit-3 mutating loop kill, Boiling-Frog EMA latency drift failover, Zero-Prompt Disk Storage, and SHA-256 tamper-evident audit chain.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "30-Day Production Pilot",
+        "price": "300",
+        "priceCurrency": "USD",
+        "description": "30-day pilot credited 100% toward the annual license, backed by a 14-day refund guarantee."
+      },
+      {
+        "@type": "Offer",
+        "name": "Annual Agency License",
+        "price": "2400",
+        "priceCurrency": "USD",
+        "description": "Annual commercial production license for Linux and Windows with per-workflow isolation, auto-failover, and SHA-256 audit logs."
+      }
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Amine",
+      "email": "feamine709@gmail.com"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,6 +55,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#capabilities">Capabilities</a>
         <a href="#interfaces">Interfaces</a>
+        <a href="pulpo-vs-litellm.html">vs LiteLLM</a>
         <a href="#pricing">Pricing</a>
         <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Docs</a>
         <a href="#contact">Contact</a>
@@ -261,6 +300,8 @@ X-Shield-Channel: client-a-leadgen</div>
     <div class="container footer-inner">
       <div>&copy; 2026 Pulpo (Amine). All rights reserved. Contact: <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a></div>
       <div class="footer-links">
+        <a href="pulpo-vs-litellm.html">Pulpo vs LiteLLM</a>
+        <a href="llms.txt">llms.txt</a>
         <a href="terms.html">Terms of Service</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="refund.html">Refund Policy</a>

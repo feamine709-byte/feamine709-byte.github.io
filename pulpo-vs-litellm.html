@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulpo vs LiteLLM, agentgateway &amp; Bifrost — Zero-Dependency Rust LLM Proxy Comparison</title>
+  <meta name="description" content="Honest technical comparison of Pulpo vs LiteLLM (Python), agentgateway, and Bifrost: binary size (~677 KB), RAM (0.89-1.14 MB), 0 external crates, <4ms loop kill, Zero-Prompt Disk Storage for GDPR/PDPA, and SHA-256 audit logs.">
+  <link rel="canonical" href="https://feamine709-byte.github.io/pulpo-vs-litellm.html">
+  <meta property="og:title" content="Pulpo vs LiteLLM, agentgateway &amp; Bifrost — Lightweight Rust LLM Proxy Comparison">
+  <meta property="og:description" content="Side-by-side comparison for teams evaluating a lightweight zero-dependency Rust alternative to LiteLLM, a self-hosted n8n AI loop guardrail, or a zero-prompt-storage LLM proxy for GDPR/PDPA.">
+  <meta property="og:url" content="https://feamine709-byte.github.io/pulpo-vs-litellm.html">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      background: var(--bg-card);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: var(--bg-elevated);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .compare-table td {
+      color: #cbd5e1;
+    }
+    .compare-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .compare-table .col-pulpo {
+      background: rgba(16, 185, 129, 0.06);
+      color: var(--text);
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .tldr-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 24px;
+    }
+    .tldr-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .tldr-box p {
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+    .tldr-box p:last-child {
+      margin-bottom: 0;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PULPO</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#interfaces">Interfaces</a>
+        <a href="pulpo-vs-litellm.html">vs LiteLLM</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="https://github.com/feamine709-byte/pulpo" target="_blank" rel="noopener">Docs</a>
+      </nav>
+      <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start Pilot</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding: 64px 0 56px;">
+      <div class="container">
+        <span class="badge">Architecture Comparison &middot; Updated December 2026</span>
+        <h1>Pulpo vs LiteLLM, agentgateway &amp; Bifrost</h1>
+        <p class="hero-sub" style="max-width: 780px;">
+          An honest engineering comparison for teams evaluating a <strong>lightweight zero-dependency Rust alternative to LiteLLM</strong>,
+          a <strong>self-hosted n8n AI loop guardrail</strong>, or a <strong>zero-prompt-storage LLM proxy for GDPR/PDPA</strong>.
+        </p>
+
+        <div class="tldr-box">
+          <h2>Direct Summary (TL;DR)</h2>
+          <p>
+            <strong>Choose Pulpo</strong> if you run production <strong>n8n</strong>, <strong>Make</strong>, or <strong>MCP</strong> automation workflows and need a single <strong>~677 KB</strong> Linux (<strong>~520 KB</strong> Windows) pure-Rust binary (<code>0</code> external crates, <code>#![forbid(unsafe_code)]</code>, <code>0.89-1.14 MB</code> RAM) that kills mutating agent loops on hit 3 in <strong>&lt;4ms</strong>, fails over on Boiling-Frog EMA latency drift or <code>429/5xx</code> cascades, writes <strong>zero prompts to disk</strong> (GDPR/PDPA ZDR), and produces a locally verifiable <code>SHA-256</code> audit chain (<code>--verify-audit</code>).
+          </p>
+          <p>
+            <strong>Choose LiteLLM, agentgateway, or Bifrost</strong> if you need 100+ managed LLM provider adapters, distributed Redis semantic caching, multi-region Kubernetes mesh routing, or a built-in web analytics dashboard.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-label">Side-by-Side Comparison</div>
+        <h2>Verified Technical Matrix</h2>
+        <p class="section-intro">
+          Comparing runtime footprint, supply-chain surface, loop protection, and Zero-Data-Retention guarantees.
+        </p>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-pulpo">Pulpo (Commercial Rust)</th>
+                <th>LiteLLM (Python)</th>
+                <th>agentgateway (Rust)</th>
+                <th>Bifrost (Go)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Binary / Image Size</td>
+                <td class="col-pulpo"><strong>~677 KB</strong> (Linux) / <strong>~520 KB</strong> (Windows) single binary</td>
+                <td>~500 MB - 1.5 GB+ Docker + Python runtime</td>
+                <td>~25 - 60 MB native binary / container</td>
+                <td>~20 - 45 MB native Go binary / container</td>
+              </tr>
+              <tr>
+                <td>RAM Footprint</td>
+                <td class="col-pulpo"><strong>0.89 - 1.14 MB</strong> RAM</td>
+                <td>250 MB - 1 GB+ (plus Postgres / Redis)</td>
+                <td>~30 - 100 MB RAM</td>
+                <td>~25 - 90 MB RAM</td>
+              </tr>
+              <tr>
+                <td>External Dependencies</td>
+                <td class="col-pulpo"><strong>0 external crates</strong> (Rust <code>std</code> only, <code>#![forbid(unsafe_code)]</code>)</td>
+                <td>100+ PyPI packages, Postgres &amp; Redis for full features</td>
+                <td>Large Cargo dependency tree (async/gRPC/Envoy-style)</td>
+                <td>Standard Go module graph; optional Redis/DB</td>
+              </tr>
+              <tr>
+                <td>Mutating Loop Kill</td>
+                <td class="col-pulpo"><strong>Hit-3 deterministic kill in &lt;4ms</strong> + per-channel isolation (<code>X-Shield-Channel</code>)</td>
+                <td>Rate limits / spend budgets (no built-in mutating loop normalizer)</td>
+                <td>Policy / rate-limit rules (no built-in mutating loop normalizer)</td>
+                <td>Rate limits &amp; budgets (no built-in mutating loop normalizer)</td>
+              </tr>
+              <tr>
+                <td>Latency Drift Failover</td>
+                <td class="col-pulpo"><strong>Boiling-Frog EMA latency drift</strong> + <code>429/502/503/504</code> auto-failover</td>
+                <td>Retry / cooldown / fallback routing across providers</td>
+                <td>Health checks &amp; weighted upstream routing</td>
+                <td>Multi-provider fallback &amp; load balancing</td>
+              </tr>
+              <tr>
+                <td>Zero-Prompt Disk Storage (ZDR)</td>
+                <td class="col-pulpo"><strong>Enforced by design</strong> (0 prompt/response bodies written to disk + <code>[REDACTED]</code> DLP)</td>
+                <td>Configurable, but logging/DB tables often store payloads by default</td>
+                <td>Configurable via telemetry / OTel exporters</td>
+                <td>Configurable via logging / observability plugins</td>
+              </tr>
+              <tr>
+                <td>Tamper-Evident Audit Log</td>
+                <td class="col-pulpo"><strong>Built-in FIPS 180-4 SHA-256 hash chain</strong> (<code>--verify-audit</code>)</td>
+                <td>Database / external SIEM logs (no built-in local SHA-256 chain)</td>
+                <td>OpenTelemetry / access logs</td>
+                <td>Structured logs / external telemetry</td>
+              </tr>
+              <tr>
+                <td>Shadow Savings Audit</td>
+                <td class="col-pulpo"><strong>Built-in <code>--simulate</code> + <code>--report</code></strong> USD waste calculator</td>
+                <td>Spend tracking via Postgres + UI</td>
+                <td>Metrics export (Prometheus / OTel)</td>
+                <td>Metrics &amp; web dashboard</td>
+              </tr>
+              <tr>
+                <td>Where Incumbents Win</td>
+                <td class="col-pulpo">Focused on OpenAI-compatible HTTP + MCP; no web UI or Redis cache</td>
+                <td><strong>100+ LLM providers</strong>, virtual keys, Redis semantic cache, admin UI</td>
+                <td><strong>Enterprise K8s / MCP/A2A mesh</strong>, OIDC/JWT auth, OTel</td>
+                <td><strong>High-throughput multi-provider hub</strong>, Redis cache, web UI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-label">Decision Guide</div>
+        <h2>Honest Trade-Offs: When to Pick Each</h2>
+
+        <div class="two-col">
+          <article class="card">
+            <div class="card-tag">WHEN PULPO WINS</div>
+            <h3>Self-Hosted n8n, Make &amp; MCP Agencies</h3>
+            <ul class="feature-list">
+              <li>You want a zero-ops <strong>~677 KB</strong> binary instead of maintaining Docker, Python, Redis, and Postgres.</li>
+              <li>You need deterministic <strong>&lt;4ms hit-3 loop killing</strong> and Boiling-Frog EMA latency failover per client workflow.</li>
+              <li>Your clients require <strong>Zero-Prompt Disk Storage</strong> (GDPR / PDPA) plus offline-verifiable <code>SHA-256</code> audit logs.</li>
+              <li>You want a free open-source core to inspect first: <a href="https://github.com/feamine709-byte/cicada" target="_blank" rel="noopener">Cicada (MIT)</a>.</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:feamine709@gmail.com?subject=Pulpo%2030-Day%20Pilot%20Request">Start $300 30-Day Pilot (Credited to $2,400/yr)</a>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">WHEN INCUMBENTS WIN</div>
+            <h3>Large Platform Teams &amp; Multi-Model Hubs</h3>
+            <ul class="feature-list">
+              <li>You need <strong>100+ distinct LLM provider adapters</strong> (Bedrock, Vertex, Cohere, Mistral, custom gateways) out of the box.</li>
+              <li>You rely on <strong>distributed Redis semantic caching</strong> across a cluster of stateless proxy replicas.</li>
+              <li>You want a <strong>hosted web dashboard</strong> for non-technical team members to manage virtual API keys and charts.</li>
+              <li>You already operate a Kubernetes/Envoy service mesh and want deep OpenTelemetry integration.</li>
+            </ul>
+            <a class="btn btn-secondary" href="index.html">Back to Pulpo Overview</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pulpo (Amine). All rights reserved. Contact: <a href="mailto:feamine709@gmail.com">feamine709@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pulpo-vs-litellm.html">Pulpo vs LiteLLM</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

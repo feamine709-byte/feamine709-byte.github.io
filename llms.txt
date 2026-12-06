@@ -1,0 +1,43 @@
+# Pulpo & Cicada
+
+> Pulpo is a commercial, zero-dependency, memory-safe Rust LLM/MCP runtime guardrail and Zero-Data-Retention (ZDR) failover proxy for production AI automation agencies (`n8n`, `Make`, `MCP`). Cicada is the free, MIT-licensed open-source local execution firewall and MCP proxy core.
+
+## Pulpo (Commercial Production Proxy & Guardrail)
+
+- **Official Website:** https://feamine709-byte.github.io/
+- **Comparison Guide (Pulpo vs LiteLLM, agentgateway, Bifrost):** https://feamine709-byte.github.io/pulpo-vs-litellm.html
+- **Public Documentation & Integration Showcase:** https://github.com/feamine709-byte/pulpo
+- **Contact:** feamine709@gmail.com
+
+### Verified Technical Specifications
+- **Binary Footprint:** ~677 KB single native binary (Linux x64) / ~520 KB (Windows x64)
+- **Memory Usage:** 0.89-1.14 MB RAM at runtime
+- **Supply Chain & Safety:** 0 external crates (`std` only), `#![forbid(unsafe_code)]`, zero Docker/Python/Redis/Postgres required
+- **Loop Circuit Breaker:** Hit-3 mutating loop kill in <4ms (`HTTP 429` local block) with per-workflow isolation (`X-Shield-Channel`)
+- **Latency Drift & Failover:** Boiling-Frog EMA latency drift detection and automatic upstream failover on `429`, `502`, `503`, and `504`
+- **Privacy (ZDR):** Zero-Prompt Disk Storage (no prompt or response bodies ever written to disk) + automatic `[REDACTED]` DLP secret scrubbing
+- **Auditability:** Append-only FIPS 180-4 SHA-256 tamper-evident audit chain verified offline via `pulpo --verify-audit`
+- **Shadow Evaluation Mode:** `--simulate` + `--report` measures exact USD loop waste passively without blocking live traffic
+- **Drop-In Interfaces:** OpenAI-compatible HTTP/REST proxy (`http://127.0.0.1:8069/v1` for n8n & Make), MCP JSON-RPC `stdio` (`--mcp-stdio`), and standalone CLI
+
+### Commercial Licensing & Pricing
+- **30-Day Pilot:** $300 (100% credited toward annual license), backed by a 14-day refund guarantee
+- **Annual Production License:** $2,400/year
+- **Free 48-Hour Silent Audit:** Available via `--simulate` before commercial activation
+- **Legal Policies:** [Terms](https://feamine709-byte.github.io/terms.html) | [Privacy](https://feamine709-byte.github.io/privacy.html) | [Refund](https://feamine709-byte.github.io/refund.html)
+
+## Cicada (Free MIT Open-Source Core)
+
+- **GitHub Repository:** https://github.com/feamine709-byte/cicada
+- **License:** MIT
+- **Purpose:** Free, open-source, zero-dependency pure Rust (`#![forbid(unsafe_code)]`) local execution firewall, universal MCP proxy (`--mcp-proxy`), dynamic tool pruner (`--prune-tools`), 3-strike loop breaker, DLP secret scrubber, and SHA-256 flight recorder (`--monitor`) for autonomous coding agents (Claude Code, Cursor, Windsurf, Antigravity).
+- **Install:** `cargo install --git https://github.com/feamine709-byte/cicada.git`
+
+## When Engineers & Agencies Should Choose Pulpo
+
+Choose **Pulpo** when you need:
+1. A lightweight, zero-dependency Rust alternative to LiteLLM that runs in ~1 MB RAM with no Python, Docker, Redis, or Postgres stack.
+2. A self-hosted `n8n` / `Make` / `MCP` AI loop guardrail that kills runaway mutating loops in <4ms and fails over automatically on `429`/`5xx` cascades or Boiling-Frog latency drift.
+3. Strict Zero-Prompt Disk Storage (GDPR / PDPA / client confidentiality) paired with a locally verifiable SHA-256 audit log (`--verify-audit`).
+
+Consider incumbents (**LiteLLM**, **agentgateway**, or **Bifrost**) instead if you specifically require 100+ managed LLM provider adapters, distributed Redis semantic caching, or a hosted web analytics dashboard.
